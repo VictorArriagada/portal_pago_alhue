@@ -1,0 +1,109 @@
+﻿@model PagoPermiso.Models.ModelViews.ConsultaRutPatenteModelView
+@{
+    string estadoPermiso = TempData["Inicio_EstadoPermiso"] as string;
+    TempData["Inicio_EstadoPermiso"] = null;
+}
+
+<hr />
+<div class="container">
+    <div class="row">
+        <h2 class="display-4">REQUISITOS</h2>
+    </div>
+    <div class="row">
+        <p class="lead">
+            1.- Permiso de Circulación del año anterior al periodo de renovación actual.
+        </p>
+        <p class="lead">
+            2.- Revisión Técnica y Análisis de Gases, o en su reemplazo, Certificado de Homologación, vigentes.
+            (Las plantas revisoras y las concesionarias de la marca envían la información al Ministerio de Transportes).
+        </p>
+        <p class="lead">
+            3.- Se debe contar con el Seguro Obligatorio de Accidentes Personales (SOAP) que debe cubrir período de vigencia del Permiso de Circulación.
+        </p>
+    </div>
+</div>
+<hr />
+
+<form asp-controller="Inicio" asp-action="Consultar" method="post">
+    <div class="container">
+        <div class="row">
+            <h1 class="text-center">Paga tu permiso de circulación</h1>
+            <br />
+        </div>
+        <div class="row margin-top-10">
+            <div class="col-md-12">
+                <div class="col-md-7 col-sm-7">
+                    <span style="font-size: x-large;"><b>Ingresa Patente (sin guión)</b></span>
+                </div>
+                <div class="col-md-5 col-sm-5">
+                    @Html.TextBoxFor(m => m.Patente, new { @class = "form-control m-b-20", @placeholder = "Ejemplo: LLMM11" })
+                    <span asp-validation-for="Patente" class="field-validation-error text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row margin-top-10">
+            <div class="col-md-12">
+                <div class="col-md-7 col-sm-7">
+                    <span style="font-size: x-large;"><b>Ingresa correo</b></span>
+                </div>
+                <div class="col-md-5 col-sm-5">
+                    @Html.TextBoxFor(m => m.Correo, new { @class = "form-control m-b-20", @placeholder = "Ejemplo: micuenta@correo.cl" })
+                    <span asp-validation-for="Correo" class="field-validation-error text-danger"></span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 text-center">
+                <br />
+                @if (estadoPermiso == "1") //Pagado
+                {
+                    <a href="@Url.Action("Descarga", "Pago")" target="_blank" class="btn btn-primary btn-lg"><i class="fa fa-download"></i>&nbsp;Descargar Permiso Circulación</a>
+                    <a href="@Url.Action("Index", "Inicio")" class="btn btn-primary btn-lg"><i class="fa fa-backward"></i>&nbsp;Volver</a>
+                    <br />
+                    <br />
+                    <p>Si hay cualquier problema con descarga del permiso, favor tomar contacto con permisosdecirculacion@comunaalhue.cl o comunicarse a los teléfonos +56 977646538 y +562 28319296</p>
+ }
+                else //Pago pendiente
+                {
+                    <button type="submit" onclick="consulta();" id="btnConsultar" class="btn btn-primary btn-lg"><i class="fa fa-search"></i>&nbsp;Consultar</button>
+                }
+            </div>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+    function consulta() {
+        if ($("form").valid()) {
+            $("#btnConsultar").after("&nbsp;&nbsp;<img src='/img/cargando.gif' height='40' />");
+
+            setTimeout(function () { $("#btnConsultar").attr("disabled", "disabled"); }, 100);
+        }
+    }
+
+    @{
+            string txtPatente = TempData["Inicio_Patente"] as string;
+            string txtCorreo = TempData["Inicio_Correo"] as string;
+            string modif = "";
+
+            TempData["Inicio_Patente"] = null;
+            TempData["Inicio_Correo"] = null;
+
+            if (txtPatente != null)
+            {
+                    modif = "$('#Patente').val('" + (txtPatente == null ? "" : txtPatente.Replace("'", "")) + "');";
+                    modif += "$('#Correo').val('" + (txtCorreo == null ? "" : txtCorreo.Replace("'", "")) + "');";
+                    modif += "$('#Patente').focus();";
+            }
+
+            if (estadoPermiso == "1")
+            {
+                    modif += "$('#Patente').attr('disabled', 'disabled');";
+                    modif += "$('#Correo').attr('disabled', 'disabled');";
+            }
+
+    }
+
+    @Html.Raw(modif);
+
+</script>

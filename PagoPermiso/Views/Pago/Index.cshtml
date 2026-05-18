@@ -1,0 +1,14 @@
+﻿@{ }
+
+<br />
+<div class="row">
+    <div class="col-md-12 text-center">
+        <a href="@ViewBag.RutaPdf" download="@ViewBag.Archivo" target="_blank" class="btn btn-primary btn-lg"><i class="fa fa-download"></i>&nbsp;Descargar Permiso Circulación</a>
+        <a href="@ViewBag.RutaPdfMulta" download="@ViewBag.ArchivoMulta" target="_blank" class="btn btn-primary btn-lg"><i class="fa fa-download"></i>&nbsp;Descargar Comprobante de Pago</a>
+
+        <a href="@Url.Action("Index", "Inicio")" class="btn btn-primary btn-lg"><i class="fa fa-backward"></i>&nbsp;Volver</a>
+        <br />
+        <br />
+        <p>Si hay cualquier problema con descarga del permiso, favor tomar contacto con permisosdecirculacion@comunaalhue.cl o comunicarse a los teléfonos +56 977646538 y +562 28319296</p>
+    </div>
+</div>

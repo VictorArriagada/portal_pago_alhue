@@ -1,0 +1,40 @@
+{
+  "Serilog": {
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Logs\\Pagos-.log",
+          "restrictedToMinimumLevel": "Debug",
+          "rollingInterval": "Day",
+          "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] [{SourceContext}] {Message:lj}{NewLine}{Exception}"
+        }
+      }
+    ]
+  },
+  "ConnectionStrings": {
+    "BD_Pagos": "Server=localhost;Database=GSC_Alhue;User Id=gsc_aut;Password=%Njma15jh.k;"
+  
+  },
+  "SeguroObligatorioWS": {
+    "Codigo": "13502",
+    "Usuario": "SE01005880",
+    "Password": "Gsc2022.$"
+  },
+  "RevisionTecnicaApi": {
+    "EndPoint": "http://167.114.67.215/api/RevisionTecnica"
+  },
+  "FechaPermisos": {
+    "cuota1": "31/08/2022",
+    "cuota2": "31/03/2023",
+    "total": "31/03/2023"
+  },
+  "EnvioMail": {
+    "Host": "smtp.gmail.com",
+    "Puerto": "587",
+    "HabilitarSSL": "true",
+    "Usuario": "permisos@gosolutionschile.com",
+    "Password": "america1234"
+  },
+  "AllowedHosts": "*"
+}

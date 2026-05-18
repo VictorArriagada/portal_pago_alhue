@@ -1,0 +1,288 @@
+﻿@model PagoPermiso.Models.ModelViews.CuotasPermisoCirculacionModelView;
+@{ int contador = 0;
+                List<PagoPermiso.Models.RespuestaGenericaMultaModel> multaModels = ViewBag.datosMulta; }
+
+<div class="container">
+    <form asp-controller="Validacion" asp-action="Pagar" method="post">
+        <div class="jumbotron jumbotron-fluid">
+            <hr />
+            <h2>Datos propietari&#64;</h2>
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+                    <table border="1" class="table table-striped table-hover table-responsive-xl">
+                        <thead>
+                            <tr>
+                                <th><b>Nombre </b></th>
+                                <th><b>Rut </b></th>
+                                <th><b>Marca </b></th>
+                                <th><b>Chasis </b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@ViewBag.Nombre</td>
+                                <td>@ViewBag.Rut</td>
+                                <td>@ViewBag.Marca</td>
+                                <td>@ViewBag.Chasis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <h2>Validación de datos SOAP</h2>
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+                    <table border="1" class="table table-striped table-hover table-responsive-xl">
+                        <thead>
+                            <tr>
+                                <th><b>Compañía de Seguros</b></th>
+                                <th><b>Fecha de Vencimiento</b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@ViewBag.SoapAseguradora</td>
+                                <td>@ViewBag.SoapVencimiento</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    @if (ViewBag.SoapVigente == false)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            <strong><i class="fa fa-exclamation-triangle"></i> SOAP no vigente:</strong>
+                            Su Seguro Obligatorio de Accidentes Personales (SOAP) no se encuentra vigente o no pudo ser verificado.
+                            No es posible realizar el pago del Permiso de Circulación hasta regularizar su SOAP.
+                        </div>
+                    }
+                </div>
+            </div>
+            <hr />
+            <h2>Validación de datos Revisión Técnica</h2>
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+                    <table border="1" class="table table-striped table-hover table-responsive-xl">
+                        <thead>
+                            <tr>
+                                <th><b>Estado</b></th>
+                                <th><b>Vencimiento</b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@ViewBag.resultadoRT</td>
+                                <td>@ViewBag.fecha_ven</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <h2>Validación de multa impagas</h2>
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+                    <table border="1" class="table table-striped table-hover table-responsive-xl">
+                        <thead>
+                            @if (multaModels.Count != 0)
+                            {
+                <tr>
+                    <th><b>Cantidad</b></th>
+                    <th><b>ID Multa</b></th>
+                    <th><b>Tribunal</b></th>
+                    <th><b>Pago Total</b></th>
+                </tr>
+}
+                        </thead>
+                        <tbody>
+                            @if (multaModels.Count != 0)
+                            {
+                @foreach (var item in multaModels)
+                {
+                    contador++;
+                    <tr>
+                        <th scope="row">@contador</th>
+                        <td>@item.idMulta</td>
+                        <td>@item.tribunal</td>
+                        <td>@item.total</td>
+                    </tr>
+                    }
+                                <tr>
+
+                                    <td></td>
+                                    <td></td>
+                                    <th><b>Pago Total Multa</b></th>
+                                    <td><b> @ViewBag.totalMulta</b></td>
+                                </tr>
+ }
+                            else
+                            {
+
+                <div class="col-md-12">
+                    <p class="text-info">
+                        <b>Usted no registra multas impagas</b>
+                    </p>
+                </div>
+}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <h2>Valor a pagar Permiso de Circulación</h2>
+            <br />
+            <div class="row">
+                <div class="col-md-12">
+                    <table border="1" class="table table-striped table-hover table-responsive-xl">
+                        <thead>
+                            <tr>
+                                <th><b>Tipo de Pago</b></th>
+                                <th><b>IPC</b></th>
+                                <th><b>Interes</b></th>
+                                <th><b>Valor</b></th>
+                                <th><b>Total a Pagar</b></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                @if (ViewBag.soloCuota1 == "1")
+                                {
+                        <td>
+                            <label class="cursor-mano">
+                                <input id="cuota1" asp-for="TipoPago" class="cursor-mano" value="1" type="radio" />
+                                &nbsp;Cuota 1
+                            </label>
+                        </td>
+                                        <td>@ViewBag.IPCCuota</td>
+                                                        <td>@ViewBag.InteresCuota</td>
+                                                                        <td>@ViewBag.ValorCuotasPermiso</td>
+                                                                                        <td>@ViewBag.ValorCuota1</td>
+}
+                            </tr>
+                            <tr>
+                                @if (ViewBag.soloCuota2 == "1")
+                                {
+                        <td>
+                            <label class="cursor-mano">
+                                <input id="cuota2" asp-for="TipoPago" class="cursor-mano" value="2" type="radio" />
+                                &nbsp;Cuota 2
+                            </label>
+                        </td>
+                                        <td>@ViewBag.IPCCuota</td>
+                                                        <td>@ViewBag.InteresCuota</td>
+                                                                        <td>@ViewBag.ValorCuotasPermiso</td>
+                                                                                        <td>@ViewBag.ValorCuota2</td>
+}
+                            </tr>
+                            <tr>
+                                @if (ViewBag.total == "1")
+                                {
+                        <td>
+                            <label class="cursor-mano">
+                                <input id="cuotaTotal" asp-for="TipoPago" class="cursor-mano" value="0" type="radio" />
+                                &nbsp;Total
+                            </label>
+                        </td>
+                                        <td>@ViewBag.IPCTotal</td>
+                                                        <td>@ViewBag.InteresTotal</td>
+                                                                        <td>@ViewBag.Permiso</td>
+                                                                                        <td>@ViewBag.ValorTotal</td>
+}
+                            </tr>
+                            <tr>
+                                @if (ViewBag.totalcamion == "1")
+                                {
+                        <td>
+                            <label class="cursor-mano">
+                                <input id="cuotaTotal" asp-for="TipoPago" class="cursor-mano" value="3" type="radio" />
+                                &nbsp;Total
+                            </label>
+                        </td>
+                                        <td>@ViewBag.IPCTotal</td>
+                                                        <td>@ViewBag.InteresTotal</td>
+                                                                        <td>@ViewBag.Permiso</td>
+                                                                                        <td>@ViewBag.ValorTotal</td>
+}
+                            </tr>
+                            <tr>
+                                @if (ViewBag.totalbuses == "1")
+                                {
+                        <td>
+                            <label class="cursor-mano">
+                                <input id="cuotaTotal" asp-for="TipoPago" class="cursor-mano" value="4" type="radio" />
+                                &nbsp;Total
+                            </label>
+                        </td>
+                                        <td>@ViewBag.IPCTotal</td>
+                                                        <td>@ViewBag.InteresTotal</td>
+                                                                        <td>@ViewBag.Permiso</td>
+                                                                                        <td>@ViewBag.ValorTotal</td>}
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <br />
+            <div class="col-md-12 text-center">
+                <button type="submit" onclick="pagar();" id="btnPagar" class="btn btn-primary btn-lg" @(ViewBag.SoapVigente == false ? "disabled" : "")><i class="fa fa-chevron-circle-right"></i>&nbsp;Pagar</button>
+                <a href="@Url.Action("Index", "Inicio")" class="btn btn-primary btn-lg"><i class="fa fa-backward"></i>&nbsp;Volver</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script type="text/javascript">
+    @if (ViewBag.soloCuota1 == "1")
+    {
+        <text>
+    document.getElementById("cuota1").setAttribute("checked", "checked");
+    document.getElementById("cuota2").setAttribute("disabled", "disabled");
+    document.getElementById("cuotaTotal").setAttribute("checked", "checked");
+        </text>
+    }
+    @if (ViewBag.soloCuota2 == "1")
+    {
+        <text>
+    document.getElementById("cuota1").setAttribute("disabled", "disabled");
+    document.getElementById("cuota2").setAttribute("checked", "checked");
+    document.getElementById("cuotaTotal").setAttribute("disabled", "disabled");
+        </text>
+    }
+    @if (ViewBag.total == "1")
+    {
+        <text>
+    document.getElementById("cuota1").setAttribute("disabled", "disabled");
+    document.getElementById("cuota2").setAttribute("disabled", "disabled");
+    document.getElementById("cuotaTotal").setAttribute("checked", "checked");
+        </text>
+    }
+        @if (ViewBag.total == "0" && ViewBag.soloCuota2 == "0" && ViewBag.soloCuota1 == "0")
+    {
+        <text>
+    document.getElementById("cuota1").setAttribute("disabled", "disabled");
+    document.getElementById("cuota2").setAttribute("disabled", "disabled");
+    document.getElementById("cuotaTotal").setAttribute("disabled", "disabled");
+        </text>
+    }
+
+    function pagar() {
+            if ($("#btnPagar").prop("disabled")) {
+                return;
+            }
+            if ($("form").valid()) {
+            $("#btnPagar").after("&nbsp;&nbsp;<img src='/img/cargando.gif' height='40' />");
+
+            setTimeout(function () { $("#btnPagar").attr("disabled", "disabled"); }, 100);
+            }
+    }
+
+    @if (ViewBag.SoapVigente == false)
+    {
+        <text>
+    document.getElementById("btnPagar").disabled = true;
+        </text>
+    }
+</script>

@@ -1,0 +1,12 @@
+﻿@{ }
+
+<div class="invisible">
+    <form id="frmp" method="post" action="@ViewBag.Url">
+        <input type="hidden" name="token_ws" value="@ViewBag.Token" />
+        <input type="submit" value="" />
+    </form>
+</div>
+
+<script type="text/javascript">
+    document.getElementById("frmp").submit();
+</script>

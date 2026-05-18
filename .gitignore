@@ -1,0 +1,14 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+## Logs
+Logs/
+*.log
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
